@@ -1,0 +1,45 @@
+{
+  "name": "vatycord",
+  "version": "0.1.0",
+  "description": "VatyCord desktop client shell",
+  "main": "main.js",
+  "author": "VatyCord",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis",
+    "dist:win:dir": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.vatycord.desktop",
+    "productName": "VatyCord",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/vatycord.ico",
+      "target": [
+        "nsis"
+      ],
+      "executableName": "VatyCord"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VatyCord"
+    }
+  }
+}
